@@ -11,6 +11,11 @@
 
 ## AI 분석 자료
 
+[사용자 취향 임베딩 API](classicfy-ai/src/user_embeddings/README.md)는 백엔드의 A/B 초기값과
+좋아요 snapshot을 받아 시대별 64차원 취향을 계산하는 Python/FastAPI 서비스다.
+이 API의 응답은 백엔드 계약에 따라 최상위 JSON을 사용하며, 아래 Java 서버 템플릿의
+`ApiResponse<T>`로 감싸지 않는다. 실행·테스트 의존성은 별도 requirements 파일로 관리한다.
+
 [ATEPP–ASAP 호환성 및 작업 인계](classicfy-ai/analysis/dataset_compatibility/README.md)는
 공통 작품·동일 MIDI 중복·특징 분포 차이와 4분음표 입력 변환 결과를 정리한다.
 다른 컴퓨터에서 이어서 작업할 때의 Git LFS 입력 캐시와 재현 절차도 포함한다.

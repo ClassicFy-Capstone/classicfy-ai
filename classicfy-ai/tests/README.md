@@ -2,6 +2,11 @@
 
 테스트는 검증 대상의 책임에 따라 나눈다.
 
+`unit/user_embeddings/`는 사용자 취향 집계, 엄격한 JSON 계약과 FastAPI 응답을 검증한다.
+이 테스트에는 저장소 루트의 `requirements-user-embeddings-test.txt`가 필요하다.
+기존 학습 환경에서 전체 테스트를 실행하기 전에도 해당 의존성을 설치한다.
+독립 환경 설치와 한정 실행 방법은 [사용자 임베딩 API 안내](../src/user_embeddings/README.md)를 참고한다.
+
 ```text
 tests/
 ├── unit/

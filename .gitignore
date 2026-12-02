@@ -1,4 +1,7 @@
 .venv/
+.venv-user-embeddings/
+dist/user-embeddings/
+deploy/user-embeddings/.env
 __pycache__/
 *.pyc
 AGENTS.md
