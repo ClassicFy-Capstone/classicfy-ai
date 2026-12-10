@@ -1,418 +1,249 @@
-# capstone-2026-2-classicfy
-동일한 클래식 작품의 여러 연주 중 사용자의 해석 취향과  가장 유사한 연주를 추천하는 시스템
+# Classicfy AI
 
-## 프로젝트 정보
+클래식 피아노 연주의 해석 차이를 분석하고, 사용자의 취향에 가까운 연주를 찾기 위한 AI 파이프라인입니다.
+같은 작품의 여러 연주를 비교하고, 다른 작품 사이의 표현 유사성을 탐색하며, A/B 선택과 좋아요를 사용자 취향 벡터로 연결합니다.
 
-- **프로젝트명**: classicfy
-- **Spring Boot 버전**: 4.1.1
-- **Java 버전**: 21
-- **빌드 도구**: Gradle
-- **데이터베이스**: mysql
+이 저장소에는 **MIDI·악보 전처리, 연주 특징 분석, 임베딩 학습, 청취 비교 도구, 사용자 취향 임베딩 API**가 있습니다.
 
-## AI 분석 자료
+- [Backend](https://github.com/ClassicFy-Capstone/classicfy-backend): 사용자·카탈로그·좋아요·Cold Start·DB 저장 및 AI 호출
+- [Android](https://github.com/ClassicFy-Capstone/classicfy-android): 사용자 앱
 
-[사용자 취향 임베딩 API](classicfy-ai/src/user_embeddings/README.md)는 백엔드의 A/B 초기값과
-좋아요 snapshot을 받아 시대별 64차원 취향을 계산하는 Python/FastAPI 서비스다.
-이 API의 응답은 백엔드 계약에 따라 최상위 JSON을 사용하며, 아래 Java 서버 템플릿의
-`ApiResponse<T>`로 감싸지 않는다. 실행·테스트 의존성은 별도 requirements 파일로 관리한다.
+## 주요 기능
 
-[ATEPP–ASAP 호환성 및 작업 인계](classicfy-ai/analysis/dataset_compatibility/README.md)는
-공통 작품·동일 MIDI 중복·특징 분포 차이와 4분음표 입력 변환 결과를 정리한다.
-다른 컴퓨터에서 이어서 작업할 때의 Git LFS 입력 캐시와 재현 절차도 포함한다.
+| 영역 | 구현 내용 |
+| --- | --- |
+| 전처리 | ASAP·ATEPP 데이터 연결, MIDI 음표·페달 로딩, 악보–연주 정렬 및 MusicXML 맥락 구성 |
+| 표현 특징 | Tempo, Rubato, Dynamics, Articulation, Pedaling 추출과 작품 공통 패턴 제거·정규화 |
+| 임베딩 | 악보 조건부 공통 AE 사전학습, 시대별 G 거리 학습, 64차원 검색 벡터 생성 |
+| 청취 비교 | A/X/Y 문항 구성, YouTube 대표구간 재생, 선택 후 결과 공개 및 응답 내보내기 |
+| 사용자 취향 | 고정 A/B 초기값과 현재 좋아요 전체를 사용한 시대별 취향 임베딩 계산 |
 
-연주 feature의 그림·CSV·보고서는 [분석 목록](classicfy-ai/analysis/README.md)에서
-Tempo, Rubato, Dynamics·Pedaling, Articulation, 정규화 등의 주제별로 확인할 수 있다.
+## 전체 흐름
 
-[ATEPP 정규화 및 피처 분석](classicfy-ai/analysis/atepp_normalization/README.md)은
-ATEPP DualDTW 데이터의 공통 패턴 제거·표준화·다섯 feature 시각화·14차원 결측 안정성과 다른 작품 검색을 분석한다.
+### 연주 임베딩 생성
 
-[ATEPP 연주 다양성과 작곡가 간 비교](classicfy-ai/analysis/atepp_style_diversity/README.md)는
-정규화 후 동일 작품 내 다섯 feature의 연주 차이와 다른 작곡가의 연주 피처 유사성을 그림으로 분석한다.
-
-임베딩의 연주 차이를 세 팀원이 실제 녹음으로 확인하는 [청취 평가 도구](classicfy-ai/tools/listening_evaluation/README.md)는
-같은 작품 비교·다른 작품 후보 비교와 응답 저장·그림 분석을 제공한다.
-
-[시계열 연주 임베딩](classicfy-ai/src/embedding/README.md)은 기존 beat별 feature를
-1D CNN으로 읽고, 숨긴 특징을 복원하는 자기지도 학습과 다른 작품 후보 검색을 제공한다.
-
-[8마디 연주 프로필과 Triplet 전처리](classicfy-ai/src/embedding/STYLE_TRIPLETS.md)는
-음표별 R에서 train 기준 잔차·23차원 프로필·작품 간 학습 관계를 생성한다.
-
-[음표별 조건부 시퀀스 AE](classicfy-ai/src/embedding/NOTE_AUTOENCODER.md)는
-8마디 S/R 입력의 복원과 고정 Triplet 거리 학습·검증·체크포인트·임베딩 추출을 제공한다.
-
-## Server Architecture
-추후 이미지 업데이트
-
-## 💻 Convention 💻
-
-## 🌲 Branch Convention 🌲
-
-1. **기본 브랜치 설정**
-   - main : 배포 가능한 안정적인 코드가 유지되는 브랜치
-   - develop: 기본 브랜치로, 기능을 개발하는 브랜치
-2. **작업 순서**
-
-   1. 작업할 이슈 작성
-
-   예) `#111 사용자 로그인 기능 구현`
-
-   2. 작업 브랜치 생성
-      - 기능 개발: `feat/#[이슈번호]-title`
-        - ex) feat/#111-login
-      - 버그 수정: `fix/#[이슈번호]-title`
-        - ex) fix/#111-login
-      - 리팩토링: `refac/#[이슈번호]-title`
-        - ex) refac/#111-login
-   3. **생성한 브랜치에서 작업 수행**
-   4. **원격 저장소에 작업 브랜치 푸시**
-   5. **Pull Request 생성**
-
-   - `develop` 브랜치 대상으로 Pull Request 생성
-   - 리뷰어의 리뷰를 받은 후 PR을 승인 받고 `develop` 브랜치에 병합 후 브랜치 삭제
-
----
-
-## 🧑‍💻 Code Convention 🧑‍💻
-
-[Based](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)
-
-**네이밍 규칙**
-
-- **변수/상수**: 카멜케이스 (예: `userName`)
-- **클래스/구조체**: 파스칼케이스 (예: `UserProfile`)
-- **함수/메서드**: 동사로 시작하며 카멜케이스 (예: `fetchData()`)
-
-  **코드 스타일**
-
-- **명시적 타입 선언**: 가능하면 타입 명시 (예: `var name : String = “name”`)
-- **옵셔널 처리**: `guard`나 `if let`을 사용하여 안전하게 언래핑
-- **함수 파라미터**: 간결하고 직관적인 이름 사용
-
----
-
-## 💬 Issue Convention 💬
-
-1. **Feature**: 기능 추가 시 작성
-   - **Issue**: ✅ Feature
-   - **내용**: 작업하고자 하는 기능을 입력
-   - **TODO**:
-     - [ ] 구현 내용 입력
-   - **ETC**: 논의가 필요한 사항이나 참고 내용 작성
-2. **Fix/Bug**: 오류/버그 발생 시 작성
-   - **Issue**: 🐞 Fix / Bug
-   - **내용**: 발생한 문제 설명
-   - **원인 파악**
-   - **해결 방안**
-   - **결과 확인**
-   - **ETC**: 논의할 사항 작성
-3. **Refactor**: 리팩토링 작업 시 작성
-   - **Issue**: ♻️ Refactor
-   - **내용**: 리팩토링이 필요한 부분 작성
-   - **Before**: 변경 전 상태 및 이유 설명
-   - **After**: 변경 후 예상되는 구조 설명
-   - **TODO**:
-     - [ ] 변경 내용 입력
-   - **ETC**: 논의할 사항 작성
-4. **Document**: 문서 작업시 작성
-   - **Issue**: 📋 Document
-   - **내용**: 작성/변경된 문서
-   - **TODO**:
-     - [ ] 변경 내용 입력
-   - **ETC**: 논의할 사항 작성
-
----
-
-## 🫷 PR Convention 🫸
-
-```markdown
-**🔗 관련 이슈**
-
-연관된 이슈 번호를 적어주세요. (예: #123)
-
----
-
-**📌 PR 요약**
-
-PR에 대한 간략한 설명을 작성해주세요.
-
-(예: 해당 변경 사항의 목적이나 주요 내용)
-
----
-
-**📑 작업 내용**
-
-작업의 세부 내용을 작성해주세요.
-
-1. 작업 내용 1
-2. 작업 내용 2
-3. 작업 내용 3
-
----
-
-**스크린샷 (선택)**
-
----
-
-**💡 추가 참고 사항**
-
-PR에 대해 추가적으로 논의하거나 참고해야 할 내용을 작성해주세요. (예: 변경사항이 코드베이스에 미치는 영향, 테스트 방법 등)
+```mermaid
+flowchart LR
+    A[ASAP / ATEPP<br/>악보·연주 MIDI] --> B[정렬·표현 특징 추출]
+    B --> C[MusicXML 맥락 + 음표별 연주 특징]
+    C --> D[공통 조건부 AE<br/>복원 사전학습]
+    D --> E[시대별 모델<br/>G 거리 학습 + 보존항]
+    E --> F[64차원 L2 정규화 임베딩]
+    F --> G[같은 시대 내 유사도 검색·청취 비교]
 ```
 
----
+### 사용자 취향 갱신
 
-## 🙏 Commit Convention 🙏
-
-- `feat` : 새로운 기능이 추가되는 경우
-- `fix` : bug가 수정되는 경우
-- `docs` : 문서에 변경 사항이 있는 경우
-- `style` : 코드 스타일 변경하는 경우 (공백 제거 등)
-- `refactor` : 코드 리팩토링하는 경우 (기능 변경 없이 구조 개선)
-- `chore` : 자잘한 수정이나 설정, 빌드 업데이트
-- `ci` : CI/CD 파이프라인 관련
-
-```spring boot
-// Format
-[Type]/#[이슈번호]: [Description]
-
-// Example
-feat/#1: 로그인 기능 구현
-fix/#32: 로그인 api 오류 수정
+```mermaid
+flowchart LR
+    A[Android<br/>A/B 선택·좋아요] --> B[Backend<br/>현재 목록·고정 A/B 초기값 구성]
+    B --> C[AI API<br/>시대별 취향 계산]
+    C --> D[Backend<br/>요청 버전 확인·DB 저장]
 ```
 
-## 프로젝트 구조
+연주 임베딩 생성에는 악보·MIDI와 학습 모델을 사용합니다.
+사용자 취향 API는 이미 계산된 연주 임베딩을 집계하므로 GPU·모델 체크포인트·데이터셋 없이 실행할 수 있습니다.
 
-아래는 기본 구조이고 필요한 도메인을 추가하면 됩니다.
-도메인형 구조로 우선 선정했습니다.
+## 최종 모델
 
-```
-classicfy-spring/
-├── build.gradle                    # Gradle 빌드 설정
-├── gradle/
-│   └── wrapper/                    # Gradle Wrapper
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/
-│   │   │       └── classicfy/
-│   │   │           ├── classicfyApplication.java          # 메인 애플리케이션 클래스
-│   │   │           ├── common/                         # 공통 모듈
-│   │   │           │   ├── entity/                     # 공통 엔티티
-│   │   │           │   │   └── BaseEntity.java         # 기본 엔티티 (ID, 생성일, 수정일)
-│   │   │           │   └── response/                   # 공통 응답 모듈
-│   │   │           │       └── ApiResponse.java        # 표준 API 응답 클래스
-│   │   │           ├── domain/                         # 도메인 모듈 (추후 도메인마다 controller, dto, service를 가지게 됨)
-│   │   │           │   └── system/                     # 시스템 도메인
-│   │   │           │       └── controller/             # 시스템 컨트롤러
-│   │   │           │           └── SystemController.java
-│   │   │           └── global/                         # 전역 설정 모듈
-│   │   │               ├── config/                     # 전역 설정
-│   │   │               │   └── SwaggerConfig.java      # Swagger API 문서 설정
-│   │   │               ├── exception/                  # 전역 예외 처리
-│   │   │               │   ├── BusinessException.java  # 비즈니스 예외 클래스
-│   │   │               │   ├── ErrorCode.java          # 에러 코드 enum
-│   │   │               │   └── GlobalExceptionHandler.java # 전역 예외 핸들러
-│   │   │               └── intercepter/                # 인터셉터
-│   │   │                   └── LoggingInterceptor.java # HTTP 요청 로깅 인터셉터
-│   │   └── resources/
-│   │       ├── application.yml             # 기본 애플리케이션 설정
-│   │       ├── application-dev.yml         # 개발 환경 설정
-│   │       ├── application-prod.yml        # 운영 환경 설정
-│   │       └── logback-spring.xml          # 로깅 설정
+MusicXML 악보 맥락과 음표별 연주 특징 R11을 입력받는 `NotePerformanceAutoencoder`를 사용합니다.
+공통 AE를 복원 학습한 뒤 가중치를 세 시대 모델로 복사하고, 각 시대 안에서 표현 특징 기반 G 거리와 순서를 학습합니다.
+대표구간의 윈도 잠재벡터를 관측 음표 수로 가중평균한 후 스타일 head와 L2 정규화를 적용합니다.
+
+최종 대표구간 데이터는 **ATEPP 479작품·악장, 5,082개 구간**입니다. 원본 ATEPP 전수나 서로 다른 연주 5,082개를 뜻하지 않습니다.
+
+| 시대 키 | 구분 | 작품·악장 | 대표구간 | 최종 G 기울기 상한 |
+| --- | --- | ---: | ---: | ---: |
+| `baroque` | 바로크 | 103 | 558 | 100% |
+| `classical_transition` | 고전·고전–낭만 전환 | 132 | 2,303 | 50% |
+| `romantic_impressionist` | 낭만·후기 낭만·인상주의 | 244 | 2,221 | 100% |
+
+최종 시대별 추가 학습의 목적함수는 다음과 같습니다.
+
+```text
+L_final = λ_effective × L_G + 0.05 × L_z_anchor + 0.01 × L_head_shift
 ```
 
-## 주요 의존성
+직접 복원 loss의 계수는 0이며, 현재 모델·배치의 복원 gradient를 G 기울기 상한의 기준으로 사용합니다.
+전체·그룹·채널별 복원 오차, 잠재벡터 변화, 임베딩 분산과 유효 랭크를 보존 기준으로 확인했습니다.
+검색에는 **같은 시대 그룹 내부의 64차원 단위 벡터 `e`**를 사용합니다.
 
-### Spring Boot Starters
+- [모델 구조·입력·학습 및 추론 안내](classicfy-ai/src/embedding/ERA_NOTE_AE.md)
+- [최종 G 상한 선택과 전체 자료 재학습 결과](classicfy-ai/analysis/era_g_budget/comparison.md)
+- [분리된 test 평가 결과와 해석 범위](classicfy-ai/analysis/era_g_budget/test_comparison.md)
+- [공통 AE·G loss 실험 보고서](classicfy-ai/analysis/era_g_loss_report/README.md)
 
-- `spring-boot-starter-data-jpa`: JPA 데이터 액세스
-- `spring-boot-starter-validation`: 입력값 검증
-- `spring-boot-starter-web`: 웹 애플리케이션
-- `spring-boot-starter-thymeleaf`: 템플릿 엔진
-- `spring-boot-starter-devtools`: 개발 도구
+## 빠른 시작: 사용자 취향 API
 
-### API 문서화
+아래 명령은 macOS/Linux의 저장소 루트 기준이며, API 검증 환경은 **Python 3.12**입니다.
+Windows 실행 방법과 전체 계약은 [API 안내](classicfy-ai/src/user_embeddings/README.md)에 있습니다.
 
-- `springdoc-openapi-starter-webmvc-ui:2.8.6`: Swagger UI
+### 설치 및 실행
 
-### 데이터베이스 (mysql)
-
-- 'com.mysql:mysql-connector-j'
-
-## 패키지 구조 설명
-
-### common 패키지 (여러 곳에서 재사용되는 모듈들)
-
-공통으로 사용되는 모듈들을 포함합니다.
-
-- **entity**: 모든 엔티티가 상속받는 기본 클래스
-- **response**: 표준화된 API 응답 형식
-
-### domain 패키지
-
-비즈니스 도메인별로 구분된 모듈들을 포함합니다.
-
-- **system**: 시스템 관련 기능 (헬스체크, 에러 테스트 등)
-
-### global 패키지 (애플리케이션 전체에 영향을 주는 모듈들)
-
-전역적으로 적용되는 설정과 예외 처리를 포함
-
-- **config**: 애플리케이션 전역 설정
-- **exception**: 전역 예외 처리 및 에러 코드 정의
-- **intercepter**: HTTP 요청/응답 인터셉터 (로깅 등)
-
-## API 문서화 (Swagger)
-
-### Swagger 설정
-
-`SwaggerConfig.java`에서 OpenAPI 3.0 스펙을 기반으로 API 문서를 설정합니다.
-
-```java
-@Configuration
-public class SwaggerConfig {
-    @Bean
-    public OpenAPI openAPI() {
-        return new OpenAPI()
-                .info(new Info()
-                        .title("Classicfy API")
-                        .description("classicfy의 REST API 문서")
-                        .version("v1.0.0"));
-    }
-}
+```bash
+python3.12 -m venv .venv-user-embeddings
+.venv-user-embeddings/bin/python -m pip install -r requirements-user-embeddings.txt
+PYTHONPATH=classicfy-ai/src .venv-user-embeddings/bin/python -m uvicorn user_embeddings.api:app --host 127.0.0.1 --port 8001
 ```
 
-### Swagger 어노테이션 사용법
+| 경로 | 용도 |
+| --- | --- |
+| `GET /health` | 프로세스 상태 확인 |
+| `POST /user-embeddings/calculate` | 사용자 취향 임베딩 계산 |
+| `/docs` | Swagger UI·요청 실행 |
+| `/openapi.json` | OpenAPI 명세 |
 
-#### 에러 응답 정의
+실행 후 `http://127.0.0.1:8001/docs`에서 요청 모델을 확인할 수 있습니다.
+별도 터미널에서 상태를 확인합니다.
 
-```java
-@ApiErrorResponses({
-    ErrorCode.INTERNAL_SERVER_ERROR,
-    ErrorCode.DATABASE_ERROR
-})
+```bash
+curl --fail http://127.0.0.1:8001/health
 ```
 
-### Swagger UI 접근
+### 요청·응답 계약
 
-- URL: `http://localhost:8080/swagger-ui/index.html`
-- API 문서 JSON: `http://localhost:8080/v3/api-docs`
+- 요청: `userID`, `requestVersion`, `abProfiles`, `likes`
+- 좋아요 항목: `performanceID`, `compositionID`, `eraGroup`, `performanceEmbedding`, `createdAt`
+- 응답: `userID`, `requestVersion`, `computedAt`, `eraEmbeddings`
+- 시대별 결과: `eraGroup`, `embedding`, `likeCount`, `workCount`, `abWeight`
 
-## 표준 API 응답 형식
+응답은 최상위 JSON이며 `data` wrapper를 사용하지 않습니다.
+입력 벡터는 유한한 숫자 64개로 구성된 비영 단위 벡터여야 하며, 시간대가 포함된 좋아요 시각을 전달합니다.
+입력 위반·정규화 불가 결과는 422, 예기치 않은 내부 오류는 500으로 처리합니다.
 
-모든 API는 `ApiResponse<T>` 형식으로 응답합니다.
+### 취향 계산 정책
 
-### 기본 응답 형식
+1. 시대별로 독립 계산합니다. A/B 초기값이 있는 시대와 좋아요가 있는 시대의 합집합이 대상입니다.
+2. 같은 작품의 좋아요 연주 벡터를 단순 평균한 뒤 L2 정규화합니다.
+3. 작품 내 최신 좋아요 시각을 기준으로 작품을 정렬하고, 동률이면 `compositionID` 문자열 오름차순을 사용합니다.
+4. 최신 작품부터 `1, 0.95, 0.95², ...`로 가중평균한 뒤 L2 정규화합니다.
+5. 아래 정책으로 고정 A/B 초기값을 혼합하고 최종 정규화합니다.
 
-```json
-{
-  "timestamp": "2025-06-30T01:43:07.956473",
-  "status": 200,
-  "code": "SUCCESS",
-  "message": "요청이 성공적으로 처리되었습니다.",
-  "data": {
-    // 실제 데이터 👍
-  }
-}
+| A/B 초기값 | 좋아요 작품 수 | 결과 |
+| --- | --- | --- |
+| 없음 | 0개 | 시대 제외 |
+| 없음 | 1개 이상 | 좋아요 기반 취향 100% |
+| 있음 | 0개 | A/B 초기값 100% |
+| 있음 | 1개 | A/B 30% + 좋아요 기반 취향 70% 후 정규화 |
+| 있음 | 2개 이상 | 좋아요 기반 취향 100% |
+
+같은 작품의 서로 다른 연주를 좋아요 해도 작품 수는 1개입니다.
+좋아요 취소·재등록 때는 현재 전체 목록으로 다시 계산합니다. 두 입력이 모두 비어 있으면 빈 `eraEmbeddings`를 반환합니다.
+
+AI는 입력 검증과 계산을 담당하며 `userID`, `requestVersion`을 그대로 반환합니다.
+백엔드는 DB 조회·저장·삭제, 버전 증가, debounce, 재시도와 오래된 응답 차단을 담당합니다.
+API에서 사용하는 A/B 벡터는 최초 고정 초기값이며, 갱신된 사용자 취향 벡터로 대체하지 않습니다.
+
+### 백엔드 연결 및 배포
+
+백엔드가 같은 호스트에서 직접 실행될 때의 설정입니다.
+
+```bash
+export CLASSICFY_AI_SERVER_URL=http://127.0.0.1:8001
 ```
 
-### 페이지네이션 응답 형식
+EC2 배포는 [Docker·Compose·SSH 터널 안내](deploy/user-embeddings/README.md)를 따릅니다.
+개발 환경은 loopback 포트와 SSH 터널을 사용합니다. 백엔드를 컨테이너나 다른 서버에서 실행할 때는 해당 환경에서 접근 가능한 주소를 설정해야 합니다.
+현재 AI API 자체의 서버 간 인증은 구현하지 않았으며, 운영 통신 경로·HTTPS·인증은 별도 구성 대상입니다.
 
-목록 조회 API에서 페이지네이션이 필요한 경우 `PagedResponse<T>`를 사용합니다.
+## A/X/Y 청취 비교 실행
 
-```java
-@GetMapping("/members")
-public ApiResponse<PagedResponse<MemberDto>> getMembers(
-    @RequestParam(defaultValue = "1") int page,
-    @RequestParam(defaultValue = "10") int limit) {
-    
-    List<MemberDto> members = memberService.getMembers(page, limit);
-    int totalPage = memberService.getTotalPage(limit);
-    
-    PagedResponse<MemberDto> pagedData = PagedResponse.of(members, limit, page, totalPage);
-    return ApiResponse.success(pagedData);
-}
+Python 표준 라이브러리로 서버를 실행합니다. 영상 재생에는 인터넷 연결이 필요합니다.
+아래 두 도구는 모델과 문항 선정 조건이 다르므로 각 실행 안내를 확인합니다.
+
+| 도구 | 구성 | 실행 안내 |
+| --- | --- | --- |
+| G 상한 완화판 | 최종 상한 모델의 임베딩 거리로 선정한 3/3/4문항 | [README](classicfy-ai/tools/ae_selected_era_listening_relaxed/README.md) |
+| G·악보 구조 검수판 | G 유효성·거리 순서·악장 유형·악보 밀도를 함께 확인한 문항 | [README](classicfy-ai/tools/ae_selected_era_listening/README.txt) |
+
+```bash
+python3 classicfy-ai/tools/ae_selected_era_listening_relaxed/serve.py --port 8771
 ```
 
-응답 예시:
-```json
-{
-  "data": {
-    "content": [...],
-    "pagination": {
-      "limit": 10,
-      "currentPage": 1,
-      "totalPage": 5
-    }
-  }
-}
+`http://localhost:8771/`에 접속합니다.
+X/Y 선택 후 모델의 거리·순서를 공개하고, 응답을 JSON으로 내보낼 수 있습니다.
+이 문항은 거리 차이와 조건을 기준으로 선정한 사례이며 전체 카탈로그의 무작위 평가 표본은 아닙니다.
+영상의 재생 가능 여부와 구간 경계 검수 범위는 각 도구의 기록을 확인합니다.
+
+## 학습·분석 환경과 데이터
+
+연구 코드의 의존성은 루트 `requirements.txt`와 작업별 requirements 파일로 관리합니다.
+ATEPP 처리에는 `requirements-atepp.txt`, 정렬 비교에는 `requirements-alignment.txt` 또는 `requirements-alignment-openvino.txt`를 함께 확인합니다.
+학습·추론에 필요한 입력 준비와 실행 명령은 [모델 안내](classicfy-ai/src/embedding/ERA_NOTE_AE.md)와 [데이터 인계 안내](classicfy-ai/analysis/dataset_compatibility/README.md)를 따릅니다.
+
+원본 데이터셋과 대용량 캐시는 기본적으로 저장소와 같은 상위 폴더의 `datasets/`에 둡니다.
+모델 체크포인트와 최종 임베딩 배열도 별도로 준비해야 합니다.
+일부 인계용 캐시는 Git LFS를 사용하므로 `.gitattributes`와 해당 작업의 인계 문서를 확인합니다.
+
+## 검증
+
+### API 테스트 실행
+
+```bash
+.venv-user-embeddings/bin/python -m pip install -r requirements-user-embeddings-test.txt
+PYTHONPATH=classicfy-ai/src .venv-user-embeddings/bin/python -m unittest discover -s classicfy-ai/tests/unit/user_embeddings -t classicfy-ai/tests -v
 ```
 
-## 에러 처리
+전체 연구 코드의 테스트 방법과 실제 데이터 의존성은 [테스트 안내](classicfy-ai/tests/README.md)를 참고합니다.
 
-### 에러 처리 플로우
+### 개발·연동 단계의 검증 기록
 
+| 범위 | 기록 | 근거 |
+| --- | --- | --- |
+| 사용자 취향 API | 단위·HTTP 테스트 45개, 백엔드 계약 조합 216개 통과 | [AI API PR #55](https://github.com/ClassicFy-Capstone/classicfy-ai/pull/55) |
+| 실제 Backend–AI–Supabase | 계산 기준값 대조 17/17, E2E 확인 항목 43/43 통과 | [Backend PR #9](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/9) |
+| Cold Start 실연동 | D0~D5 통과, 실제 AI 계산 요청 5/5 성공 | [Backend PR #10](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/10) |
+| G 상한·모델 보존 | validation 상한 선택, 분리된 test 평가, 전체 자료 재학습 및 임베딩 재로딩 확인 | [모델 비교 PR #50](https://github.com/ClassicFy-Capstone/classicfy-ai/pull/50) |
+
+위 수치는 각 개발 단계의 기록이며, 단일 전체 테스트 실행 결과를 합산한 수치가 아닙니다.
+216개 계약 조합 검증은 DB에 접속하지 않습니다. 실제 DB 연동은 백엔드 측 검증 기록으로 구분합니다.
+PR #50에는 Windows 심볼릭 링크 권한 문제로 HTTP 테스트 3개가 준비 단계에서 실패한 기록이 있습니다.
+
+### 해석 범위와 후속 작업
+
+- G는 관측 표현 특징에 기반한 대리 지표입니다. 복원·거리 지표와 실제 사용자 청취 선호는 구분합니다.
+- 평가용 분할의 test 결과와 전체 자료로 재학습한 최종 모델의 진단을 구분합니다.
+- 새로운 작품·다른 seed·실제 사용자에 대한 추천 품질 평가는 후속 작업입니다.
+- 대량 좋아요·동시 요청·실제 AI 장애와 재시도·운영 인증 및 통신 경로 검증이 남아 있습니다.
+- 현재 서빙 API의 범위는 사용자 취향 벡터 계산입니다. 추천 후보 생성·순위 API는 별도 구현 범위입니다.
+
+## 저장소 구조
+
+```text
+.
+├── README.md
+├── requirements*.txt                # 연구·정렬·API 환경별 의존성
+├── classicfy-ai/
+│   ├── src/
+│   │   ├── preprocessing/           # MIDI·데이터셋·악보 입력
+│   │   ├── features/                # 표현 특징·정규화·분석
+│   │   ├── embedding/               # 조건부 AE·시대별 임베딩
+│   │   └── user_embeddings/         # FastAPI·취향 계산·요청/응답 검증
+│   ├── scripts/                     # 전처리·학습·평가·보고서 생성
+│   ├── analysis/                    # 실험 보고서·그림·집계 결과
+│   ├── tools/                       # 청취 비교 도구
+│   └── tests/                       # 단위·통합·HTTP 테스트
+└── deploy/user-embeddings/           # Docker·Compose·EC2 배포 안내
 ```
-[컨트롤러 에러 발생]
-       ↓
-[GlobalExceptionHandler가 자동 캐치]
-       ↓
-[ErrorCode로 표준화된 에러 정보 추출]
-       ↓
-[ApiResponse로 일관된 응답 형식 생성]
-       ↓
-[클라이언트에게 JSON 응답 전달]
-```
 
-### 에러 코드 체계
+## 문서 안내
 
-추후 각 도메인에 맞게 추가하시면 됩니다.
+| 주제 | 문서 |
+| --- | --- |
+| 전처리·표현 특징 | [전처리](classicfy-ai/src/preprocessing/README.md) · [표현 특징](classicfy-ai/src/features/README.md) |
+| 데이터 확장·정렬 | [ATEPP 확장](classicfy-ai/analysis/atepp/README.md) · [정렬 비교](classicfy-ai/analysis/alignment_comparison/README.md) · [ASAP–ATEPP 인계](classicfy-ai/analysis/dataset_compatibility/README.md) |
+| 최종 모델 | [시대별 AE](classicfy-ai/src/embedding/ERA_NOTE_AE.md) · [G 상한 선택](classicfy-ai/analysis/era_g_budget/comparison.md) |
+| 초기 모델·실험 | [시계열 CNN](classicfy-ai/src/embedding/README.md) · [음표별 조건부 AE](classicfy-ai/src/embedding/NOTE_AUTOENCODER.md) · [G 프로필·Triplet](classicfy-ai/src/embedding/STYLE_TRIPLETS.md) |
+| 분석 자료 전체 | [분석 목록](classicfy-ai/analysis/README.md) |
+| API·배포 | [사용자 취향 API](classicfy-ai/src/user_embeddings/README.md) · [EC2 배포](deploy/user-embeddings/README.md) |
 
-- `COMMON_XXX`: 공통 에러
-- `VALIDATION_XXX`: 검증 에러
-- `BUSINESS_XXX`: 비즈니스 로직 에러
-- `DATABASE_XXX`: 데이터베이스 에러
+## 개발 규칙
 
-### 전역 예외 처리
-
-`GlobalExceptionHandler`에서 모든 예외를 표준 형식으로 처리합니다.
-
-
-## 개발 가이드라인
-
-### 컨트롤러 작성
-
-1. `@RestController` 어노테이션 사용
-2. `@Tag` 어노테이션으로 API 그룹 정의
-3. `@Operation` 어노테이션으로 API 설명 추가
-4. `ApiResponse<T>` 형식으로 응답
-
-### 예외 처리
-
-1. 비즈니스 로직 예외는 `BusinessException` 사용
-2. `ErrorCode` enum에 새로운 에러 코드 추가
-3. `GlobalExceptionHandler`에서 처리되지 않는 예외 추가
-
-### 엔티티 작성
-
-1. `BaseEntity`를 상속받아 기본 필드 활용
-2. JPA 어노테이션 사용
-3. Lombok 어노테이션으로 보일러플레이트 코드 제거
-
-## 환경 설정
-
-### 개발 환경
-
-- Java 21
-- Spring Boot 4.1.1
-- 인메모리 h2 데이터베이스
-- Swagger UI 활성화
-
-### 프로덕션 환경
-
-- MySQL로 이주
-- 개발을 마친 후 Swagger UI 비활성화
-
-## 라이센스
-
-이 프로젝트는 MIT 라이센스 하에 배포됩니다.
+- `main`: 검토된 결과를 반영하는 안정 브랜치
+- `develop`: 기능을 통합하는 개발 브랜치
+- 작업 브랜치: `feat/#이슈번호-title`, `fix/#이슈번호-title`, `refac/#이슈번호-title`
+- 기능 PR은 `develop`을 대상으로 작성하고, 최종 통합은 `develop → main` PR로 반영합니다.
+- 커밋 형식: `type/#이슈번호: 설명` (`feat`, `fix`, `docs`, `style`, `refactor`, `chore`, `ci`)
+- Python 코드는 기존 모듈의 명명·타입·예외 처리 관례를 따릅니다.
+- 이슈에는 목적·TODO·참고 사항을, PR에는 관련 이슈·요약·작업 내용·검증 방법과 한계를 적습니다.
+- 데이터셋·대용량 실행 결과·자격 증명은 소스 변경과 분리하고 분석에는 입력·설정·재현 명령을 기록합니다.
