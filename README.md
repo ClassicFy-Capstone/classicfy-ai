@@ -146,25 +146,6 @@ EC2 배포는 [Docker·Compose·SSH 터널 안내](deploy/user-embeddings/README
 개발 환경은 loopback 포트와 SSH 터널을 사용합니다. 백엔드를 컨테이너나 다른 서버에서 실행할 때는 해당 환경에서 접근 가능한 주소를 설정해야 합니다.
 현재 AI API 자체의 서버 간 인증은 구현하지 않았으며, 운영 통신 경로·HTTPS·인증은 별도 구성 대상입니다.
 
-## A/X/Y 청취 비교 실행
-
-Python 표준 라이브러리로 서버를 실행합니다. 영상 재생에는 인터넷 연결이 필요합니다.
-아래 두 도구는 모델과 문항 선정 조건이 다르므로 각 실행 안내를 확인합니다.
-
-| 도구 | 구성 | 실행 안내 |
-| --- | --- | --- |
-| G 상한 완화판 | 최종 상한 모델의 임베딩 거리로 선정한 3/3/4문항 | [README](classicfy-ai/tools/ae_selected_era_listening_relaxed/README.md) |
-| G·악보 구조 검수판 | G 유효성·거리 순서·악장 유형·악보 밀도를 함께 확인한 문항 | [README](classicfy-ai/tools/ae_selected_era_listening/README.txt) |
-
-```bash
-python3 classicfy-ai/tools/ae_selected_era_listening_relaxed/serve.py --port 8771
-```
-
-`http://localhost:8771/`에 접속합니다.
-X/Y 선택 후 모델의 거리·순서를 공개하고, 응답을 JSON으로 내보낼 수 있습니다.
-이 문항은 거리 차이와 조건을 기준으로 선정한 사례이며 전체 카탈로그의 무작위 평가 표본은 아닙니다.
-영상의 재생 가능 여부와 구간 경계 검수 범위는 각 도구의 기록을 확인합니다.
-
 ## 학습·분석 환경과 데이터
 
 연구 코드의 의존성은 루트 `requirements.txt`와 작업별 requirements 파일로 관리합니다.
