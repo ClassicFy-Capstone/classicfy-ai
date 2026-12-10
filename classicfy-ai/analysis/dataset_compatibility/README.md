@@ -66,7 +66,7 @@ with np.load(path, allow_pickle=False) as z:
 
 ## 원본 데이터 경로와 재현
 
-Python 3.12에서 검증했다. 기존 프로젝트 환경 또는 `requirements.txt`를 사용한다. 새 패키지는 추가하지 않았다. 아래 구조를 기본으로 찾으며, 다른 경로라면 `CLASSICFY_DATASETS`를 지정한다.
+Python 3.12에서 검증했다. 기존 프로젝트 환경 또는 `requirements/research.txt`를 사용한다. 새 패키지는 추가하지 않았다. 아래 구조를 기본으로 찾으며, 다른 경로라면 `CLASSICFY_DATASETS`를 지정한다.
 
 ```text
 workspace/

@@ -1,4 +1,4 @@
-# Install after requirements.txt and requirements-atepp.txt.
+# Install after requirements/research.txt and requirements/atepp.txt.
 # Reproduces the evaluated official implementations and small GlueNote checkpoint.
 parangonar[accelerated]==3.3.3
 partitura==1.9.0

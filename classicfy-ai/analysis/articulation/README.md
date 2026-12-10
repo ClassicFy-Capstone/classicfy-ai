@@ -229,7 +229,7 @@ robust 정렬이면서 스타카토 음, 페달을 밟은/뗀 음, 버린 tempo 
 
 ## 재현
 
-`classicfy-ai` 디렉터리에서 실행한다. matplotlib과 pandas가 필요하다(matplotlib은 `requirements.txt`에 없다). 그림의 한글은 Windows의 `Malgun Gothic` 글꼴을 쓴다.
+`classicfy-ai` 디렉터리에서 실행한다. matplotlib과 pandas가 필요하며 저장소 루트의 `requirements/research.txt`에 포함되어 있다. 그림의 한글은 Windows의 `Malgun Gothic` 글꼴을 쓴다.
 
 ```bash
 PYTHONPATH=src python scripts/validate_articulation.py \

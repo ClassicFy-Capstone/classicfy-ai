@@ -196,11 +196,11 @@ counts는 -0.006으로 줄었다. 이 pooled 상관만으로 시간 의존성이
 
 ## 재현과 결과 파일
 
-저장소 루트에서 실행한다. `requirements.txt`에 matplotlib과 의존성 버전을 추가했다.
+저장소 루트에서 실행한다. `requirements/research.txt`에 matplotlib과 의존성 버전을 추가했다.
 다운로드 데이터는 커밋하지 않는다. 공식 dataset의 위 revision에서 필요한 파일을 확보한 후:
 
 ```bash
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements/research.txt
 .venv/bin/python classicfy-ai/scripts/validate_feature_normalization.py \
   --out classicfy-ai/analysis/feature_normalization --diagnose-only
 .venv/bin/python classicfy-ai/scripts/validate_feature_normalization.py \

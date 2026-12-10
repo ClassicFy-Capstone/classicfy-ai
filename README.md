@@ -82,7 +82,7 @@ Windows 실행 방법과 전체 계약은 [API 안내](classicfy-ai/src/user_emb
 
 ```bash
 python3.12 -m venv .venv-user-embeddings
-.venv-user-embeddings/bin/python -m pip install -r requirements-user-embeddings.txt
+.venv-user-embeddings/bin/python -m pip install -r requirements/api.txt
 PYTHONPATH=classicfy-ai/src .venv-user-embeddings/bin/python -m uvicorn user_embeddings.api:app --host 127.0.0.1 --port 8001
 ```
 
@@ -148,8 +148,9 @@ EC2 배포는 [Docker·Compose·SSH 터널 안내](deploy/user-embeddings/README
 
 ## 학습·분석 환경과 데이터
 
-연구 코드의 의존성은 루트 `requirements.txt`와 작업별 requirements 파일로 관리합니다.
-ATEPP 처리에는 `requirements-atepp.txt`, 정렬 비교에는 `requirements-alignment.txt` 또는 `requirements-alignment-openvino.txt`를 함께 확인합니다.
+의존성은 [`requirements/`](requirements/README.md)에서 연구·정렬·API 환경별로 관리합니다.
+학습·분석의 기본 목록은 `requirements/research.txt`입니다.
+ATEPP 처리에는 `requirements/atepp.txt`, 정렬 비교에는 `requirements/alignment.txt` 또는 `requirements/alignment-openvino.txt`를 함께 확인합니다.
 학습·추론에 필요한 입력 준비와 실행 명령은 [모델 안내](classicfy-ai/src/embedding/ERA_NOTE_AE.md)와 [데이터 인계 안내](classicfy-ai/analysis/dataset_compatibility/README.md)를 따릅니다.
 
 원본 데이터셋과 대용량 캐시는 기본적으로 저장소와 같은 상위 폴더의 `datasets/`에 둡니다.
@@ -161,7 +162,7 @@ ATEPP 처리에는 `requirements-atepp.txt`, 정렬 비교에는 `requirements-a
 ### API 테스트 실행
 
 ```bash
-.venv-user-embeddings/bin/python -m pip install -r requirements-user-embeddings-test.txt
+.venv-user-embeddings/bin/python -m pip install -r requirements/api-test.txt
 PYTHONPATH=classicfy-ai/src .venv-user-embeddings/bin/python -m unittest discover -s classicfy-ai/tests/unit/user_embeddings -t classicfy-ai/tests -v
 ```
 
@@ -193,7 +194,7 @@ PR #50에는 Windows 심볼릭 링크 권한 문제로 HTTP 테스트 3개가 �
 ```text
 .
 ├── README.md
-├── requirements*.txt                # 연구·정렬·API 환경별 의존성
+├── requirements/                    # 연구·정렬·API 환경별 의존성
 ├── classicfy-ai/
 │   ├── src/
 │   │   ├── preprocessing/           # MIDI·데이터셋·악보 입력

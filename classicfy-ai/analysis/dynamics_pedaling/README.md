@@ -125,7 +125,7 @@
 
 ## 재현
 
-`classicfy-ai` 디렉터리에서 실행한다. matplotlib과 pandas가 필요하다(matplotlib은 `requirements.txt`에 없다).
+`classicfy-ai` 디렉터리에서 실행한다. matplotlib과 pandas가 필요하며 저장소 루트의 `requirements/research.txt`에 포함되어 있다.
 
 ```bash
 PYTHONPATH=src python scripts/validate_dynamics_pedaling.py \

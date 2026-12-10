@@ -1,2 +1,0 @@
--r requirements-user-embeddings.txt
-httpx==0.29.0

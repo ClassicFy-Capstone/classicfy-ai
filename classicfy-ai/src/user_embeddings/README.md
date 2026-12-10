@@ -7,23 +7,25 @@ DB 조회·저장, requestVersion 증가, debounce, 오래된 결과 폐기는 �
 계약 기준은 [백엔드 PR #9](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/9)의
 `150987d8a2746b00888adc5874422e72f33e2776`과
 [Notion API 명세](https://app.notion.com/p/API-424da1cd5d96800abebbe19f70625650)의 수정된 합집합 정책이다.
-PR #9는 확인 시점(2026-12-01 KST)에 Draft·미병합이었다.
+위 SHA는 초기 계약 검증의 기준이다. 이후 백엔드 PR #9는 2026-12-01 KST,
+[Cold Start PR #10](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/10)은
+2026-12-02 KST에 각각 main에 병합됐다. 실제 서버 연동 결과는 아래 검증 기록을 참고한다.
 
 ## 설치와 실행
 
 EC2 생성부터 Docker 실행·SSH 터널·백엔드 연결까지는
-[EC2 배포 안내](../../../../deploy/user-embeddings/README.md)를 참고한다.
+[EC2 배포 안내](../../../deploy/user-embeddings/README.md)를 참고한다.
 
 저장소 루트에서 Python 3.12로 전용 환경을 만든다. 기존 학습용 requirements와 독립적이다.
 
 ```bash
 python3.12 -m venv .venv-user-embeddings
-.venv-user-embeddings/bin/python -m pip install -r requirements-user-embeddings-test.txt
+.venv-user-embeddings/bin/python -m pip install -r requirements/api-test.txt
 cd classicfy-ai
 PYTHONPATH=src ../.venv-user-embeddings/bin/python -m uvicorn user_embeddings.api:app --host 127.0.0.1 --port 8001
 ```
 
-서빙만 필요하면 `requirements-user-embeddings.txt`를 설치한다. Windows에서는 가상환경의
+서빙만 필요하면 `requirements/api.txt`를 설치한다. Windows에서는 가상환경의
 `Scripts/python.exe`를 사용하고 PowerShell에서 `$env:PYTHONPATH="src"`를 설정한다.
 
 - Health: `GET http://127.0.0.1:8001/health`
@@ -102,7 +104,7 @@ PYTHONPATH=src ../.venv-user-embeddings/bin/python -m unittest discover -s tests
 ```
 
 기존 전체 테스트를 학습용 `.venv`에서 실행하려면 그 환경에도
-`requirements-user-embeddings-test.txt`가 필요하다. 전용 환경에는 기존 모델 테스트의 Torch 등은 없다.
+`requirements/api-test.txt`가 필요하다. 전용 환경에는 기존 모델 테스트의 Torch 등은 없다.
 
 테스트는 직교 벡터의 해석적 정답, 작품별 정규화, 감쇠, A/B 복귀, 시대 분리, UTC 동률,
 입력 순서 불변, 평균의 영벡터 임계값, 엄격한 입력 검증, HTTP 오류 및 사용자 동시 요청을 확인한다.
@@ -126,8 +128,18 @@ PYTHONPATH=src ../.venv-user-embeddings/bin/python scripts/verify_user_embedding
 - `pip check` 통과. HTTPX 기반 Starlette TestClient의 deprecation 경고 1종이 남아 있다.
 - 기존 학습·데이터셋 전체 테스트는 이번 변경에서 재실행하지 않았다.
 
-실제 Supabase 연결, 배포 네트워크·인증, 운영 지연 시간, 추천 품질은 별도 검증 대상이다.
-백엔드가 요구하는 다음 단계는 실제 서버 주소를 설정한 STEP 4-B 종단간 검증이다.
+### 이후 수행한 실제 서버 연동 검증
+
+다음은 백엔드 PR의 개발 환경 검증 기록이며, 위 216개 계약 조합과 구분한다.
+
+- [백엔드 PR #9](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/9):
+  EC2의 실제 AI 서버를 SSH 터널로 연결했다. 독립 기준 계산과 17/17 일치했고,
+  실제 Backend–AI–Supabase E2E 확인 항목 43/43을 통과했다.
+- [Cold Start PR #10](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/10):
+  실제 Cold Start–AI–Supabase D0~D5 검증을 통과했고, AI 계산 요청 5/5이 성공했다.
+
+실제 DB 연동 검증은 전용 계정의 바로크 시나리오를 대상으로 했다.
+운영 통신 경로·인증·TLS, 지연 시간·부하, 실제 AI 장애·재시도와 추천 품질은 후속 검증 대상이다.
 
 구현 참고: [Pydantic validators](https://docs.pydantic.dev/latest/concepts/validators/),
 [FastAPI 오류 처리](https://fastapi.tiangolo.com/tutorial/handling-errors/).

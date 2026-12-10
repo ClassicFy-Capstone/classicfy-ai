@@ -8,7 +8,7 @@ import tarfile
 def main() -> None:
     root = Path(__file__).resolve().parents[2]
     files = [
-        "requirements-user-embeddings.txt",
+        "requirements/api.txt",
         "deploy/user-embeddings/Dockerfile",
         "deploy/user-embeddings/Dockerfile.dockerignore",
         "deploy/user-embeddings/compose.yaml",

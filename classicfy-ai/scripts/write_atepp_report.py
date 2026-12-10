@@ -280,7 +280,7 @@ mask         # (T,7), bool
 재현 명령(저장소 루트, Windows):
 
 ```powershell
-./.venv/Scripts/python.exe -m pip install -r requirements-atepp.txt
+./.venv/Scripts/python.exe -m pip install -r requirements/atepp.txt
 ./.venv/Scripts/python.exe classicfy-ai/scripts/extend_atepp.py --workers 6
 ./.venv/Scripts/python.exe classicfy-ai/scripts/calibrate_atepp_alignment.py
 ./.venv/Scripts/python.exe classicfy-ai/scripts/validate_atepp_recommendation.py
