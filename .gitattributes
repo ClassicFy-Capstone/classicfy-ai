@@ -1,0 +1,29 @@
+# Keep recorded SHA256 values stable across Windows and macOS checkouts.
+classicfy-ai/analysis/dataset_compatibility/** -text
+classicfy-ai/analysis/dataset_compatibility/asap_atepp_feature_gap/*.npz filter=lfs diff=lfs merge=lfs -text
+classicfy-ai/analysis/score_context_validation/** -text
+classicfy-ai/analysis/score_context_validation/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve archived figure/input hashes when checking out on Windows.
+classicfy-ai/analysis/note_ae_checkpoint_cases/** -text
+classicfy-ai/analysis/note_ae_checkpoint_cases/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/note_ae_checkpoint_cases/**/*.svg -diff
+classicfy-ai/analysis/note_ae_full_corpus_reconstruction/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/note_ae_plateau_multiseed/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve generated analysis bytes and their recorded hashes across platforms.
+classicfy-ai/analysis/era_balanced_100/** -text
+classicfy-ai/analysis/era_balanced_100/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/era_cohort/** -text
+classicfy-ai/analysis/era_cohort/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/era_refine_balanced_100/** -text
+classicfy-ai/analysis/era_refine_balanced_100/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/era_refine_expression/** -text
+classicfy-ai/analysis/era_refine_expression/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/era_refine_tempo/** -text
+classicfy-ai/analysis/era_refine_tempo/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+classicfy-ai/analysis/performance_style_full/** -text
+classicfy-ai/analysis/performance_style_full/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# The AXY verifier compares generated source bytes with the pinned UI manifest.
+classicfy-ai/tools/ae_selected_era_listening/** text=auto eol=lf
+classicfy-ai/tools/ae_selected_era_listening_relaxed/** text=auto eol=lf

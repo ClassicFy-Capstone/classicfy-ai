@@ -1,0 +1,20 @@
+{
+  "status": "updated",
+  "pack_id": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c",
+  "url": "http://localhost:8770/",
+  "questions": 10,
+  "works": 20,
+  "recordings": 30,
+  "G_and_order_verified_cases": 10,
+  "distinct_XY_artist_cases": 10,
+  "source_bounds_preserved": true,
+  "tests": {
+    "python": 11,
+    "node": 17
+  },
+  "playback_verified": 8,
+  "playback_total": 30,
+  "playback_validation_complete": false,
+  "human_listening_validation_complete": false,
+  "HTTP_page_and_all_result_routes_verified": true
+}

@@ -9,6 +9,38 @@
 - **빌드 도구**: Gradle
 - **데이터베이스**: mysql
 
+## AI 분석 자료
+
+[사용자 취향 임베딩 API](classicfy-ai/src/user_embeddings/README.md)는 백엔드의 A/B 초기값과
+좋아요 snapshot을 받아 시대별 64차원 취향을 계산하는 Python/FastAPI 서비스다.
+이 API의 응답은 백엔드 계약에 따라 최상위 JSON을 사용하며, 아래 Java 서버 템플릿의
+`ApiResponse<T>`로 감싸지 않는다. 실행·테스트 의존성은 별도 requirements 파일로 관리한다.
+
+[ATEPP–ASAP 호환성 및 작업 인계](classicfy-ai/analysis/dataset_compatibility/README.md)는
+공통 작품·동일 MIDI 중복·특징 분포 차이와 4분음표 입력 변환 결과를 정리한다.
+다른 컴퓨터에서 이어서 작업할 때의 Git LFS 입력 캐시와 재현 절차도 포함한다.
+
+연주 feature의 그림·CSV·보고서는 [분석 목록](classicfy-ai/analysis/README.md)에서
+Tempo, Rubato, Dynamics·Pedaling, Articulation, 정규화 등의 주제별로 확인할 수 있다.
+
+[ATEPP 정규화 및 피처 분석](classicfy-ai/analysis/atepp_normalization/README.md)은
+ATEPP DualDTW 데이터의 공통 패턴 제거·표준화·다섯 feature 시각화·14차원 결측 안정성과 다른 작품 검색을 분석한다.
+
+[ATEPP 연주 다양성과 작곡가 간 비교](classicfy-ai/analysis/atepp_style_diversity/README.md)는
+정규화 후 동일 작품 내 다섯 feature의 연주 차이와 다른 작곡가의 연주 피처 유사성을 그림으로 분석한다.
+
+임베딩의 연주 차이를 세 팀원이 실제 녹음으로 확인하는 [청취 평가 도구](classicfy-ai/tools/listening_evaluation/README.md)는
+같은 작품 비교·다른 작품 후보 비교와 응답 저장·그림 분석을 제공한다.
+
+[시계열 연주 임베딩](classicfy-ai/src/embedding/README.md)은 기존 beat별 feature를
+1D CNN으로 읽고, 숨긴 특징을 복원하는 자기지도 학습과 다른 작품 후보 검색을 제공한다.
+
+[8마디 연주 프로필과 Triplet 전처리](classicfy-ai/src/embedding/STYLE_TRIPLETS.md)는
+음표별 R에서 train 기준 잔차·23차원 프로필·작품 간 학습 관계를 생성한다.
+
+[음표별 조건부 시퀀스 AE](classicfy-ai/src/embedding/NOTE_AUTOENCODER.md)는
+8마디 S/R 입력의 복원과 고정 Triplet 거리 학습·검증·체크포인트·임베딩 추출을 제공한다.
+
 ## Server Architecture
 추후 이미지 업데이트
 

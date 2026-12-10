@@ -1,0 +1,132 @@
+{
+  "pack_id": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c",
+  "checked_on": "2026-11-16",
+  "method": "Actual app YouTube playing-state observation; browser connection interrupted before remaining cases",
+  "verified": 8,
+  "total": 30,
+  "complete": false,
+  "human_boundary_alignment_verified": false,
+  "checks": {
+    "dJfjRcm-Kmc": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "GcgfslSHQLs": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "yjV_0FPijUo": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "HFPSV_Pj40o": {
+      "status": "pending_load_not_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "ZJ0WG0tJuU8": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "FWiosnU3bOI": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "Zw40laOYwKY": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "oakfbyp0dRo": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "42POVO7iMTc": {
+      "status": "playing_verified",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "T5tZe0Qud-o": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "htLvphMXcos": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "MqKiZORxtTQ": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "jyKcxKq9NgE": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "vWb1stgJT_U": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "oNASxZgb_qk": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "X6UglGUTTm0": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "Y0Q791tG9Hw": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "qEwK02f4RS0": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "LuYo2A8IJO4": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "pnKyrz2eYe0": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "SLw4XE8dcUQ": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "hoD8jHm6AxY": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "5fG7oFiDf8M": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "Q1vGPFigo8c": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "ewH6B6JdVNc": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "XUwP1PEks7Y": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "gJV1tjhn0k0": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "NzHthdWAjSU": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "6qNzQKdU2As": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    },
+    "za3ubKruij4": {
+      "status": "not_checked",
+      "case_pack": "621710dd77203aebee59bd1b9451c8412980f3bb0fa44309ad0f0703e9adf70c"
+    }
+  },
+  "limitation": "Further native UI verification stopped because the browser URL could not be determined with sufficient confidence; no remaining video marked as passed."
+}
