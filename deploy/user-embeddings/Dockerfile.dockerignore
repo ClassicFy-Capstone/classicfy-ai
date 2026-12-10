@@ -1,0 +1,7 @@
+# Allow only the serving dependency list and Python package into the build context.
+**
+!requirements-user-embeddings.txt
+!classicfy-ai/
+!classicfy-ai/src/
+!classicfy-ai/src/user_embeddings/
+!classicfy-ai/src/user_embeddings/*.py
