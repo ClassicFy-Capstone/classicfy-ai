@@ -139,7 +139,7 @@ study ID, 바뀐 문항 순서, 누락된 평가를 검증한다. 세 명의 완
 
 이미 분석한 ASAP/nASAP와 `feature_normalization_raw.npz` 캐시를 사용한다.
 기존 570개 연주·14차원 임베딩과 값이 같은지 검증하며 feature 추출이나 정규화 로직은 변경하지 않는다.
-필요한 Python 패키지는 기존 `requirements.txt`에 있고 추가 의존성은 없다.
+필요한 Python 패키지는 기존 `requirements/research.txt`에 있고 추가 의존성은 없다.
 
 ```bash
 # 선정 목록만 생성. 음원 다운로드 없음.

@@ -5,8 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/app/src
 
 WORKDIR /app
-COPY requirements-user-embeddings.txt ./requirements.txt
-RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt \
+COPY requirements/api.txt ./requirements/api.txt
+RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements/api.txt \
     && groupadd --gid 10001 app \
     && useradd --uid 10001 --gid 10001 --no-create-home app
 

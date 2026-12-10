@@ -111,7 +111,7 @@ AdamW로 인코더와 복원기를 함께 수정한다. 학습 마스크는 매�
 아래 명령은 저장소 루트에서 실행한다. Python 환경에 dependencies를 설치한다.
 
 ```bash
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements/research.txt
 ```
 
 먼저 짧게 학습·저장·그림·벡터 추출을 확인한다.

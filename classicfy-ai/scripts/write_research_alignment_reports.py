@@ -175,7 +175,7 @@ results.jsonl에 완료한 작업을 추가 저장하므로 중단 후 같은 �
 
 환경: `{json.dumps(env['versions'],ensure_ascii=False)}`. NumPy에서 제거된 `row_stack` 이름을 동일 기능인 `vstack`에 연결한 호환 shim과 torch inference_mode를 사용했다. 알고리즘·가중치는 변경하지 않았다.
 
-Intel 가속 재현 시 requirements-alignment-openvino.txt를 추가 설치하고 `probe_gluenote_acceleration.py`로 FP32 IR을 생성/검증한다. Intel GPU가 없는 환경은 `--glue-backend torch`를 사용한다. [OpenVINO 공식 precision 제어](https://docs.openvino.ai/2026/openvino-workflow/running-inference/optimize-inference/precision-control.html), [PyTorch graph 변환](https://docs.openvino.ai/2026/openvino-workflow/model-preparation/convert-model-to-ir.html).
+Intel 가속 재현 시 requirements/alignment-openvino.txt를 추가 설치하고 `probe_gluenote_acceleration.py`로 FP32 IR을 생성/검증한다. Intel GPU가 없는 환경은 `--glue-backend torch`를 사용한다. [OpenVINO 공식 precision 제어](https://docs.openvino.ai/2026/openvino-workflow/running-inference/optimize-inference/precision-control.html), [PyTorch graph 변환](https://docs.openvino.ai/2026/openvino-workflow/model-preparation/convert-model-to-ir.html).
 '''
     (out/'README.md').write_text(md,encoding='utf-8')
 

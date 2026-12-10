@@ -74,7 +74,7 @@ sudo docker compose version
 
 ## 4. 배포 묶음 전송
 
-현재 구현이 아직 GitHub에 푸시되지 않았어도 배포할 수 있도록 소스 묶음을 제공한다.
+API 실행에 필요한 소스와 배포 설정만 묶어 전송한다.
 로컬 저장소 루트에서 생성한다(모델·분석 산출물·.env·Git 이력·키는 포함하지 않음).
 
 ```bash
@@ -147,8 +147,9 @@ PY
 
 ## 6. 백엔드 연결
 
-현재 AI 연동이 있는 백엔드 PR #9의 코드로 실행해야 한다.
-이 가이드 작성 시점에는 main에 미병합 상태였다.
+[백엔드 PR #9](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/9)의
+AI 연동 코드는 2026-12-01 KST에 백엔드 main에 병합됐다.
+해당 변경이 포함된 백엔드 코드로 실행한다.
 
 백엔드가 터널을 연 컴퓨터에서 직접 실행 중이면 시작 환경에 아래 값을 넣고 재시작한다.
 
@@ -162,8 +163,9 @@ PowerShell에서는 `$env:CLASSICFY_AI_SERVER_URL="http://127.0.0.1:8001"`이다
 백엔드가 Docker 안에 있으면 127.0.0.1은 그 컨테이너 자신이므로 이 값을 그대로 사용할 수 없다.
 같은 Docker 네트워크의 서비스 이름 또는 접근 가능한 EC2 private IP를 사용해야 한다.
 
-다음 공동 검증은 실제 좋아요 변경 → debounce → AI 200 → 백엔드 검증 → DB 저장이다.
-AI의 health 성공만으로 이 전체 흐름이 검증된 것은 아니다.
+공동 검증 흐름은 실제 좋아요 변경 → debounce → AI 200 → 백엔드 검증 → DB 저장이다.
+백엔드 PR #9에는 SSH 터널을 통한 실제 Backend–AI–Supabase E2E 확인 항목
+43/43 통과 기록이 있다. AI의 health 응답만 확인한 경우에는 이 전체 흐름을 검증한 것으로 보지 않는다.
 
 ## 7. 백엔드도 EC2로 배포된 이후
 
@@ -191,6 +193,15 @@ sudo docker compose down
 새 버전은 이전 배포 디렉터리를 보존하고 새 묶음을 별도 디렉터리에 풀어 검증한 뒤 교체한다.
 EC2 Stop 이후에도 EBS 등의 비용은 남을 수 있다. 실습 종료 후 자원 수명은 AWS 콘솔에서 관리한다.
 
-로컬 확인 환경에는 Docker와 AWS CLI가 없어 컨테이너 빌드·EC2 실행은 수행하지 않았다.
-기존 Python API는 단위·HTTP 45개, 백엔드 계약 216개와 실제 Uvicorn loopback 검증을 통과했다.
-배포 묶음의 파일 목록과 묶음에서 불러온 API 응답은 별도로 확인한다.
+초기 가이드 작성 시에는 로컬 Docker·AWS CLI가 없어 컨테이너 빌드·EC2 실행을 검증하지 않았다.
+이후 EC2 배포와 SSH 터널 연결을 진행했으며, 검증 기록은 다음과 같다.
+
+- AI 저장소: 단위·HTTP 45개, 백엔드 계약 조합 216개 및 실제 Uvicorn loopback 검증 통과.
+- [백엔드 PR #9](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/9):
+  EC2의 실제 AI 알고리즘 17/17, Backend–AI–Supabase E2E 확인 항목 43/43 통과.
+- [Cold Start PR #10](https://github.com/ClassicFy-Capstone/classicfy-backend/pull/10):
+  실제 Cold Start–AI–Supabase D0~D5 통과, AI 계산 요청 5/5 성공.
+
+실제 DB 연동은 전용 계정의 바로크 시나리오에서 검증했다.
+운영 통신 경로·인증·TLS·부하 및 실제 AI 장애·재시도는 별도 검증 대상이다.
+새 배포 묶음을 만들 때에는 파일 목록과 묶음에서 불러온 API 응답을 다시 확인한다.
